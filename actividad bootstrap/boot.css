@@ -1,0 +1,63 @@
+:root { 
+    --rojo: #b22222; 
+    --naranja: #f4a261; 
+    --verde: #2a9d8f; 
+    --fondo: #faf8f5; 
+}
+
+body { 
+    background-color: var(--fondo); 
+    font-family: 'Segoe UI', sans-serif; 
+}
+
+#sidebar-wrapper { 
+    min-width: 250px; 
+    max-width: 250px; 
+    min-height: 100vh; 
+    background: white; 
+    border-right: 1px solid #dee2e6; 
+    position: fixed; 
+}
+
+.content-area { 
+    margin-left: 250px; 
+    width: calc(100% - 250px); 
+}
+
+.nav-link-custom { 
+    padding: 15px 20px; 
+    color: #333; 
+    text-decoration: none; 
+    display: block; 
+    cursor: pointer; 
+}
+
+.nav-link-custom.active { 
+    background-color: var(--rojo); 
+    color: white; 
+}
+
+.card-custom { 
+    border: none; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+    background: white; 
+}
+
+.seccion-pagina { 
+    display: none; 
+}
+
+.seccion-pagina.active { 
+    display: block; 
+}
+
+.btn-rojo { 
+    background-color: var(--rojo); 
+    color: white; 
+}
+
+.btn-rojo:hover { 
+    background-color: #8b1a1a; 
+    color: white; 
+}

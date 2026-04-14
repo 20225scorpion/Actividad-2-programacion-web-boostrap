@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Asturias - Sistema Funcional</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="boot.css">
+</head>
+<body>
+
+<div class="d-flex">
+    <div id="sidebar-wrapper">
+        <div class="p-4 fw-bold text-center border-bottom" style="color: var(--rojo)">🏨 Hotel Asturias</div>
+        <div class="list-group list-group-flush mt-3">
+            <a onclick="navegar('dashboard')" id="link-dashboard" class="nav-link-custom active">Inicio</a>
+            <a onclick="navegar('ingresos')" id="link-ingresos" class="nav-link-custom">Ingresos</a>
+            <a onclick="navegar('gastos')" id="link-gastos" class="nav-link-custom">Gastos</a>
+            <a onclick="navegar('impuestos')" id="link-impuestos" class="nav-link-custom">Impuestos (DIAN)</a>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+            <h4 id="titulo-pagina">INICIO</h4>
+        </nav>
+
+        <div class="container-fluid p-4">
+            
+            <div id="seccion-dashboard" class="seccion-pagina active">
+                <div class="row g-4 text-center">
+                    <div class="col-md-3"><div class="card card-custom p-3"><small>INGRESOS</small><div class="h3 fw-bold text-dark" id="dash-ingresos">$0</div></div></div>
+                    <div class="col-md-3"><div class="card card-custom p-3"><small>GASTOS</small><div class="h3 fw-bold text-danger" id="dash-gastos">$0</div></div></div>
+                    <div class="col-md-3"><div class="card card-custom p-3"><small>GANANCIA NETA</small><div class="h3 fw-bold text-success" id="dash-ganancia">$0</div></div></div>
+                    <div class="col-md-3"><div class="card card-custom p-3"><small>IVA (DIAN)</small><div class="h3 fw-bold" style="color: var(--naranja)" id="dash-iva">$0</div></div></div>
+                </div>
+            </div>
+
+            <div id="seccion-ingresos" class="seccion-pagina">
+                <div class="d-flex justify-content-between mb-4">
+                    <h3>Gestión de Ingresos</h3>
+                    <button class="btn btn-rojo" data-bs-toggle="modal" data-bs-target="#modalIngreso">+ Nuevo Ingreso</button>
+                </div>
+                <div class="card card-custom p-0 overflow-hidden">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Factura</th><th>Descripción</th><th>Valor</th></tr></thead>
+                        <tbody id="tabla-ingresos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="seccion-gastos" class="seccion-pagina">
+                <div class="d-flex justify-content-between mb-4">
+                    <h3>Gestión de Gastos</h3>
+                    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalGasto">+ Nuevo Gasto</button>
+                </div>
+                <div class="card card-custom p-0 overflow-hidden">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>ID</th><th>Categoría</th><th>Valor</th></tr></thead>
+                        <tbody id="tabla-gastos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="seccion-impuestos" class="seccion-pagina">
+                <h3>Simulador DIAN</h3>
+                <div class="card card-custom p-4 mt-3">
+                    <h5>Cálculo de IVA Generado (19%)</h5>
+                    <p class="text-muted">Valor automático sobre ingresos.</p>
+                    <h2 class="fw-bold text-success" id="tax-total">$0</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalIngreso" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>Registrar Venta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <input type="text" id="in-factura" class="form-control mb-2" placeholder="No. Factura">
+                <input type="text" id="in-desc" class="form-control mb-2" placeholder="Descripción">
+                <input type="number" id="in-valor" class="form-control mb-2" placeholder="Valor total">
+            </div>
+            <div class="modal-footer"><button onclick="guardarIngreso()" class="btn btn-rojo w-100">Guardar</button></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalGasto" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>Registrar Gasto</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <input type="text" id="ex-id" class="form-control mb-2" placeholder="ID Gasto">
+                <select id="ex-cat" class="form-select mb-2">
+                    <option value="Nómina">Nómina</option>
+                    <option value="Servicios">Servicios Públicos</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+                <input type="number" id="ex-valor" class="form-control mb-2" placeholder="Valor">
+            </div>
+            <div class="modal-footer"><button onclick="guardarGasto()" class="btn btn-dark w-100">Guardar</button></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="boot.js"></script>
+
+</body>
+</html>
